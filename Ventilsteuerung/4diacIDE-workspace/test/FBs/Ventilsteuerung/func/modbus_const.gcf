@@ -2,17 +2,27 @@
 <GlobalConstants Name="modbus_const" Comment="Global constants" >
 	<Identification Standard="61499-1">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-18" Remarks="Modbus-IDs mit eclipse4diac::modbus::F_ModbusCreate*Id gebaut">
+	</VersionInfo>
 	<VersionInfo Version="1.0" Author="franz" Date="2024-08-18">
 	</VersionInfo>
 	<CompilerInfo>
 	</CompilerInfo>
 	<GlobalConstants>
-		<VarDeclaration Name="ID_01_TCP" Type="WSTRING" InitialValue="&quot;modbus[tcp:192.168.1.99:502:1:500:h468:h470]&quot;"/>
-		<VarDeclaration Name="ID_02_TCP" Type="WSTRING" InitialValue="&quot;modbus[tcp:192.168.1.99:502:1:500:h51:]&quot;"/>
+		<VarDeclaration Name="TCP_HOST" Type="WSTRING" Comment="IP-Adresse des Modbus-Servers" InitialValue="&quot;192.168.1.99&quot;"/>
+		<VarDeclaration Name="TCP_PORT" Type="UINT" InitialValue="502"/>
+		<VarDeclaration Name="TCP_SLAVE" Type="USINT" Comment="Slave-ID" InitialValue="1"/>
+		<VarDeclaration Name="TCP_POLL" Type="UDINT" Comment="Pollintervall in ms" InitialValue="500"/>
+		<VarDeclaration Name="ID_01_TCP" Type="WSTRING" InitialValue="eclipse4diac::modbus::F_ModbusCreateTcpId(TCP_HOST, TCP_PORT, TCP_SLAVE, TCP_POLL, eclipse4diac::modbus::F_ModbusCreateAddress(&quot;h&quot;, 468, 468), eclipse4diac::modbus::F_ModbusCreateAddress(&quot;h&quot;, 470, 470))"/>
+		<VarDeclaration Name="ID_02_TCP" Type="WSTRING" InitialValue="eclipse4diac::modbus::F_ModbusCreateTcpId(TCP_HOST, TCP_PORT, TCP_SLAVE, TCP_POLL, eclipse4diac::modbus::F_ModbusCreateAddress(&quot;h&quot;, 51, 51), &quot;&quot;)"/>
 	</GlobalConstants>
 	<OriginalSource><![CDATA[VAR_GLOBAL CONSTANT
-	ID_01_TCP : WSTRING := "modbus[tcp:192.168.1.99:502:1:500:h468:h470]";
-	ID_02_TCP : WSTRING := "modbus[tcp:192.168.1.99:502:1:500:h51:]";
+	TCP_HOST : WSTRING := "192.168.1.99"; // IP-Adresse des Modbus-Servers
+	TCP_PORT : UINT := 502;
+	TCP_SLAVE : USINT := 1; // Slave-ID
+	TCP_POLL : UDINT := 500; // Pollintervall in ms
+	ID_01_TCP : WSTRING := eclipse4diac::modbus::F_ModbusCreateTcpId(TCP_HOST, TCP_PORT, TCP_SLAVE, TCP_POLL, eclipse4diac::modbus::F_ModbusCreateAddress("h", 468, 468), eclipse4diac::modbus::F_ModbusCreateAddress("h", 470, 470));
+	ID_02_TCP : WSTRING := eclipse4diac::modbus::F_ModbusCreateTcpId(TCP_HOST, TCP_PORT, TCP_SLAVE, TCP_POLL, eclipse4diac::modbus::F_ModbusCreateAddress("h", 51, 51), "");
 END_VAR
 
 ]]></OriginalSource>
