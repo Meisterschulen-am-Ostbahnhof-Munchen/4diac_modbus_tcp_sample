@@ -2,6 +2,8 @@
 <SubAppType Name="Inputs" Comment="Subapplication Type">
 	<Identification Standard="61499-2">
 	</Identification>
+	<VersionInfo Organization="Meisterschulen am Ostbahnhof" Version="1.1" Author="Franz Höpfinger" Date="2026-12-20" Remarks="h51 als WORD lesen und mit SPLIT_WORD_INTO_BOOLS zerlegen (Register sind 16 Bit)">
+	</VersionInfo>
 	<VersionInfo Version="1.0" Author="franz" Date="2025-01-31">
 	</VersionInfo>
 	<CompilerInfo>
@@ -17,7 +19,7 @@
 	<SubAppInterfaceList>
 	</SubAppInterfaceList>
 	<SubAppNetwork>
-		<FB Name="SPLIT_BYTE_INTO_BOOLS" Type="eclipse4diac::utils::splitting::SPLIT_BYTE_INTO_BOOLS" x="2346.67" y="3760">
+		<FB Name="SPLIT_WORD_INTO_BOOLS" Type="eclipse4diac::utils::splitting::SPLIT_WORD_INTO_BOOLS" x="2346.67" y="3760">
 		</FB>
 		<FB Name="Inputs" Type="iec61499::net::CLIENT_0_1" x="413.33" y="3460">
 			<Parameter Name="QI" Value="TRUE"/>
@@ -136,39 +138,39 @@
 			</Parameter>
 		</FB>
 		<EventConnections>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q1.CLK" dx1="340">
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q1.CLK" dx1="340">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="E_D_FF_DigitalOutput_Q1.EO" Destination="DigitalOutput_Q1.REQ" dx1="73.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q2.CLK" dx1="340">
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q2.CLK" dx1="340">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="E_D_FF_DigitalOutput_Q2.EO" Destination="DigitalOutput_Q2.REQ" dx1="73.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q3.CLK" dx1="340">
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q3.CLK" dx1="340">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="E_D_FF_DigitalOutput_Q3.EO" Destination="DigitalOutput_Q3.REQ" dx1="73.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q4.CLK" dx1="340">
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q4.CLK" dx1="340">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="E_D_FF_DigitalOutput_Q4.EO" Destination="DigitalOutput_Q4.REQ" dx1="73.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q5.CLK" dx1="340">
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q5.CLK" dx1="340">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="E_D_FF_DigitalOutput_Q5.EO" Destination="DigitalOutput_Q5.REQ" dx1="73.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q6.CLK" dx1="340">
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q6.CLK" dx1="340">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="E_D_FF_DigitalOutput_Q6.EO" Destination="DigitalOutput_Q6.REQ" dx1="73.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q7.CLK" dx1="340">
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q7.CLK" dx1="340">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="E_D_FF_DigitalOutput_Q7.EO" Destination="DigitalOutput_Q7.REQ" dx1="73.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q8.CLK" dx1="340">
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.CNF" Destination="E_D_FF_DigitalOutput_Q8.CLK" dx1="340">
 				<Attribute Name="Visible" Value="false"/>
 			</Connection>
 			<Connection Source="E_D_FF_DigitalOutput_Q8.EO" Destination="DigitalOutput_Q8.REQ" dx1="73.33"/>
-			<Connection Source="Inputs.CNF" Destination="SPLIT_BYTE_INTO_BOOLS.REQ" dx1="593.33"/>
+			<Connection Source="Inputs.CNF" Destination="SPLIT_WORD_INTO_BOOLS.REQ" dx1="593.33"/>
 			<Connection Source="Inputs.INITO" Destination="Inputs.REQ" dx1="620" dx2="520" dy="-360"/>
 		</EventConnections>
 		<DataConnections>
@@ -180,15 +182,15 @@
 			<Connection Source="E_D_FF_DigitalOutput_Q6.Q" Destination="DigitalOutput_Q6.OUT" dx1="73.33"/>
 			<Connection Source="E_D_FF_DigitalOutput_Q7.Q" Destination="DigitalOutput_Q7.OUT" dx1="73.33"/>
 			<Connection Source="E_D_FF_DigitalOutput_Q8.Q" Destination="DigitalOutput_Q8.OUT" dx1="73.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.BIT_00" Destination="E_D_FF_DigitalOutput_Q1.D" dx1="73.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.BIT_01" Destination="E_D_FF_DigitalOutput_Q2.D" dx1="140"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.BIT_02" Destination="E_D_FF_DigitalOutput_Q3.D" dx1="206.67"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.BIT_03" Destination="E_D_FF_DigitalOutput_Q4.D" dx1="406.67"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.BIT_04" Destination="E_D_FF_DigitalOutput_Q5.D" dx1="273.33"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.BIT_05" Destination="E_D_FF_DigitalOutput_Q6.D" dx1="206.67"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.BIT_06" Destination="E_D_FF_DigitalOutput_Q7.D" dx1="140"/>
-			<Connection Source="SPLIT_BYTE_INTO_BOOLS.BIT_07" Destination="E_D_FF_DigitalOutput_Q8.D" dx1="73.33"/>
-			<Connection Source="Inputs.RD_1" Destination="SPLIT_BYTE_INTO_BOOLS.IN" dx1="420"/>
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.BIT_00" Destination="E_D_FF_DigitalOutput_Q1.D" dx1="73.33"/>
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.BIT_01" Destination="E_D_FF_DigitalOutput_Q2.D" dx1="140"/>
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.BIT_02" Destination="E_D_FF_DigitalOutput_Q3.D" dx1="206.67"/>
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.BIT_03" Destination="E_D_FF_DigitalOutput_Q4.D" dx1="406.67"/>
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.BIT_04" Destination="E_D_FF_DigitalOutput_Q5.D" dx1="273.33"/>
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.BIT_05" Destination="E_D_FF_DigitalOutput_Q6.D" dx1="206.67"/>
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.BIT_06" Destination="E_D_FF_DigitalOutput_Q7.D" dx1="140"/>
+			<Connection Source="SPLIT_WORD_INTO_BOOLS.BIT_07" Destination="E_D_FF_DigitalOutput_Q8.D" dx1="73.33"/>
+			<Connection Source="Inputs.RD_1" Destination="SPLIT_WORD_INTO_BOOLS.IN" dx1="420"/>
 		</DataConnections>
 	</SubAppNetwork>
 </SubAppType>
